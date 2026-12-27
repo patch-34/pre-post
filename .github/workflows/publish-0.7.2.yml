@@ -1,0 +1,56 @@
+name: Publish Pre/Post v0.7.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0.7.2.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'patch-34/pre-post' && github.event.before == '8c0aefc19bdb79ecd088efb455b0fea83ff1e1aa'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8c0aefc19bdb79ecd088efb455b0fea83ff1e1aa'
+          persist-credentials: false
+      - name: Check the two published downloads
+        run: |
+          set -eu
+          sha256sum -c <<'SUMS'
+          f072bb21ebda9ece4842cef3571d038be353640dd542d0e34af20828472ef211  patch34_Pre-Post.lua
+          24dad62658d510eac8756988c5924825db1d978f8d02133e5f5358f8e465580e  downloads/patch34_Pre-Post_0.7.2.zip
+          SUMS
+          unzip -p downloads/patch34_Pre-Post_0.7.2.zip pre-post/patch34_Pre-Post.lua | cmp patch34_Pre-Post.lua -
+      - name: Publish patch34 Pre/Post 0.7.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          # patch34 Pre/Post 0.7.2
+          
+          Watch a compressor change a transient as you adjust the attack. Compare the signal before and after one effect or the whole track FX chain, or capture two passes of a loop to compare settings.
+          
+          - Dock the window in REAPER and follow the selected track.
+          - Overlay the waveforms or split them into separate L/R lanes.
+          - Check sample peaks and LUFS alongside an optional stereo master view.
+          
+          ### Install
+          
+          **ReaPack** · Import [Patch34 Scripts](https://raw.githubusercontent.com/patch-34/patch34-reapack/main/index.xml), synchronize packages, then search for **Pre/Post** in **Browse packages**.
+          
+          **Manual** · Download `patch34_Pre-Post.lua` and load it through **Actions → Show action list → New action → Load ReaScript**. REAPER 7 is required. The script installs its JSFX meters automatically. The optional ZIP includes both guides and a screenshot.
+          
+          ### Upgrading from Loop Scope
+          
+          Close the previous window first. Pre/Post keeps the display settings from Loop Scope 0.7. Reassign your toolbar button or shortcut to the new action.
+          
+          To save a project without the temporary meters, use **Clear selection** or close Pre/Post before saving.
+          
+          [English guide](https://github.com/patch-34/pre-post/blob/v0.7.2/README.md) · [Инструкция на русском](https://github.com/patch-34/pre-post/blob/v0.7.2/README.ru.md)
+          NOTES
+          gh release create v0.7.2 patch34_Pre-Post.lua downloads/patch34_Pre-Post_0.7.2.zip \
+            --repo patch-34/pre-post --target '8c0aefc19bdb79ecd088efb455b0fea83ff1e1aa' \
+            --title 'patch34 Pre/Post 0.7.2' --notes-file "$RUNNER_TEMP/notes.md"
