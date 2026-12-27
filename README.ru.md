@@ -10,6 +10,18 @@
 
 Понадобится REAPER 7 и один файл. При первом подключении к дорожке скрипт сам установит служебный JSFX. SWS и ReaImGui не нужны.
 
+### Через ReaPack
+
+1. Открой **Extensions → ReaPack → Import repositories** и вставь ссылку на [индекс Patch34 Scripts](https://raw.githubusercontent.com/patch-34/patch34-reapack/main/index.xml).
+
+   `https://raw.githubusercontent.com/patch-34/patch34-reapack/main/index.xml`
+
+2. Если каталог уже подключён, достаточно выполнить **Synchronize packages**.
+3. В **Browse packages** найди **Pre/Post**, отметь пакет для установки и нажми **Apply**.
+4. Открой **Actions → Show action list**, выбери раздел Main и запусти **patch34 Pre/Post**.
+
+### Вручную
+
 1. Сохрани [patch34_Pre-Post.lua](patch34_Pre-Post.lua) в постоянную папку, например Scripts в каталоге ресурсов REAPER. На GitHub для этого нажми **Download raw file**.
 2. Открой **Actions → Show action list → New action → Load ReaScript** в разделе Main и выбери файл.
 3. Запусти **patch34 Pre/Post**. Выбери дорожку слева или включи **Follow selection**.

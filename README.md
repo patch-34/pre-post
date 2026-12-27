@@ -10,6 +10,18 @@
 
 You need REAPER 7 and one file. The Lua script installs its own JSFX meter on first use. No SWS or ReaImGui extension is required.
 
+### ReaPack
+
+1. In **Extensions → ReaPack → Import repositories**, paste the [Patch34 Scripts index](https://raw.githubusercontent.com/patch-34/patch34-reapack/main/index.xml).
+
+   `https://raw.githubusercontent.com/patch-34/patch34-reapack/main/index.xml`
+
+2. If you already have the repository, run **Synchronize packages** instead.
+3. In **Browse packages**, search for **Pre/Post**, mark it for installation and click **Apply**.
+4. Open **Actions → Show action list**, select the Main section and run **patch34 Pre/Post**.
+
+### Manual installation
+
 1. Save [patch34_Pre-Post.lua](patch34_Pre-Post.lua) in a permanent location, such as the Scripts folder inside your REAPER resource directory. On GitHub, use **Download raw file**.
 2. Open **Actions → Show action list → New action → Load ReaScript** in the Main section and select the file.
 3. Run **patch34 Pre/Post**. Choose a track on the left or enable **Follow selection**.
